@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<script>
+
+  /* *************POKER DICE ***************
+
+  Creates 5 dice with A, K, Q, J, 10, 9.
+  Dice all roll.
+  Roll gives results of each of the 5 dice.
+
+  *************POKER DICE *************** */
+
+  function Die(sides) {
+    this.sides = sides;
+
+    this.values = [];
+    // add "let" for i
+    for(let i = 0; i < this.sides; i++){
+      this.values[i]=i;
+    }
+    
+    this.roll = function() {
+      // Logic
+      // Math.ceil(Math.random() * this.sides) returns 1 - sides.
+      // causing an out of bounds index.
+      // replace Math.ceil() with Math.floor()
+
+      var showing = Math.floor(Math.random()*this.sides); 
+      return this.values[showing];
+    };
+
+    var pokerSide = ["A", "K", "Q", "J", "10","9"];
+    this.poker = function() {
+      // add "let" for i
+      for(let i = 0; i < this.sides; i++){
+        this.values[i] = pokerSide[i];
+      }
+    };
+  } // SYNTAX ERROR #1: Missing the closing curly bracket.
+
+  // SYNTAX ERROR #2: wrong array name
+  var myDice = [];
+
+  // add "let" for c
+  for (let c = 0; c < 5; c++){
+    // Dice should have 6 sides, not 5
+    myDice[c] = new Die(6); 
+    myDice[c].poker();
+  }
+
+  var output = "";
+  // add "let" for k
+  for(let k = 0; k < 5; k++){
+    output += myDice[k].roll();
+    output += " ";
+  }
+
+  alert(output);
+
+</script>
+
+</body>
+</html>

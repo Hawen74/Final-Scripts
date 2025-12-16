@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<p id="demo"></p>
+
+<script>
+  function Truck(gas, mpg) {
+    // PROPERTIES
+    this.gas = gas;               // gas amount
+    this.mpg = mpg;               // miles per gallon
+    this.range = this.gas * this.mpg; // range = gas * mpg
+    this.empty = (this.gas <= 0); // empty status
+
+    // METHOD: drive
+    this.drive = function (miles) {
+      this.gas -= miles / this.mpg;
+
+      // If gas runs out, set to 0 and mark empty
+      if (this.gas <= 0) {
+        this.gas = 0;
+        this.empty = true;
+      }
+
+      // Update range after driving
+      this.range = this.gas * this.mpg;
+    };
+
+    // METHOD: fill
+    this.fill = function (gallons) {
+      this.gas += gallons;
+      this.empty = false;
+
+      // Update range after filling
+      this.range = this.gas * this.mpg;
+    };
+  }
+
+  //test code
+
+  test= new Truck(20, 15);
+
+  alert ("The range is: " + test.range); //expected output = a positive number
+  test.drive(300);
+  alert ("Empty after the drive? " + test.empty); //expected output = true
+  test.fill(10);
+  alert ("Empty after the fill? " + test.empty); //expected output = false
+
+</script>
+
+</body>
+</html>
